@@ -1,0 +1,42 @@
+flowchart TD
+    A([Bắt đầu]) --> B["Khách xem, tìm kiếm hoặc lọc sản phẩm"]
+    B --> C["Xem chi tiết sản phẩm"]
+    C --> D{"Còn hàng?"}
+    D -- "Không" --> E["Hiển thị Hết hàng<br/>khóa nút Thêm vào giỏ"]
+    E --> B
+    D -- "Có" --> F["Thêm vào giỏ"]
+    F --> G["Xem giỏ: đổi số lượng hoặc xóa sản phẩm"]
+    G --> H{"Giỏ có sản phẩm?"}
+    H -- "Không" --> I["Không cho thanh toán<br/>hiển thị giỏ trống"]
+    I --> B
+    H -- "Có" --> J["Nhập họ tên, SĐT, địa chỉ, ghi chú"]
+    J --> K{"Dữ liệu hợp lệ?<br/>SĐT đủ 10 số"}
+    K -- "Không" --> J
+    K -- "Có, gửi đơn COD" --> L["Hệ thống kiểm tra lại giá và tồn kho"]
+    L --> M{"Đủ hàng?"}
+    M -- "Không" --> N["Báo sản phẩm hết hoặc không đủ số lượng"]
+    N --> G
+    M -- "Có" --> O["Tạo đơn và chi tiết đơn trong một transaction<br/>Lưu giá tại thời điểm đặt<br/>Trạng thái: Mới / Unpaid; trừ hoặc khóa kho"]
+    O --> P["Xóa giỏ, hiển thị đặt hàng thành công và mã đơn"]
+    P --> Q["Quản trị viên xem đơn mới"]
+    Q --> R{"Xác nhận đơn?"}
+    R -- "Hủy" --> S["Hủy đơn; nhả hoặc hoàn kho"]
+    S --> Z([Kết thúc])
+    R -- "Xác nhận" --> T["Chuẩn bị hàng, giao shipper<br/>Có thể tách trạng thái Đang giao"]
+    T --> U{"Giao thành công?"}
+    U -- "Không" --> V{"Giao lại?"}
+    V -- "Có" --> T
+    V -- "Không" --> S
+    U -- "Có" --> W["Cập nhật Đã giao<br/>Thu COD, đối soát; Payment = Paid<br/>Ghi nhận doanh thu"]
+    W --> X([Hoàn tất])
+
+    classDef customer fill:#EEF4FF,stroke:#4C78D0,color:#172B4D;
+    classDef system fill:#ECFDF3,stroke:#2E9D62,color:#173D2A;
+    classDef admin fill:#FFF4E5,stroke:#D97706,color:#4A2A00;
+    classDef decision fill:#FFF9DB,stroke:#B7791F,color:#4A3500;
+    classDef terminal fill:#F3E8FF,stroke:#8B5CF6,color:#35205C;
+    class A,B,C,F,G,J customer;
+    class E,I,L,N,O,P system;
+    class Q,S,T,W admin;
+    class D,H,K,M,R,U,V decision;
+    class Z,X terminal;

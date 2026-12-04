@@ -1,0 +1,54 @@
+flowchart TD
+    Home["Trang chủ<br/>/"]
+
+    subgraph Customer["Khu vực khách hàng"]
+        Products["Danh sách sản phẩm<br/>/san-pham"]
+        Kids["Sản phẩm cho trẻ<br/>/san-pham?danh_muc=tre-em"]
+        Adults["Sản phẩm cho người lớn<br/>/san-pham?danh_muc=nguoi-lon"]
+        Gifts["Hộp quà<br/>/san-pham?danh_muc=hop-qua"]
+        Detail["Chi tiết sản phẩm<br/>/san-pham/:id"]
+        Cart["Giỏ hàng<br/>/gio-hang"]
+        Checkout["Thanh toán COD<br/>/thanh-toan"]
+        Success["Đặt hàng thành công<br/>/dat-hang-thanh-cong/:maDon"]
+        Tracking["Theo dõi đơn hàng<br/>/theo-doi-don-hang"]
+        Promotion["Khuyến mãi<br/>/khuyen-mai"]
+        News["Tin tức<br/>/tin-tuc"]
+    end
+
+    subgraph Admin["Khu vực quản trị"]
+        Login["Đăng nhập quản trị<br/>/admin/dang-nhap"]
+        AdminProducts["Quản lý sản phẩm<br/>/admin/san-pham"]
+        ProductForm["Thêm / sửa / ẩn sản phẩm<br/>form hoặc trang con"]
+        AdminOrders["Quản lý đơn hàng<br/>/admin/don-hang"]
+        OrderDetail["Chi tiết và cập nhật trạng thái<br/>/admin/don-hang/:id"]
+    end
+
+    Home --> Products
+    Home --> Cart
+    Products --> Kids
+    Products --> Adults
+    Products --> Gifts
+    Products --> Detail
+    Kids --> Detail
+    Adults --> Detail
+    Gifts --> Detail
+    Detail -->|Thêm vào giỏ| Cart
+    Cart -->|Thanh toán| Checkout
+    Checkout -->|Tạo đơn COD thành công| Success
+    Success -.->|Mở rộng| Tracking
+    Home -.->|Mở rộng| Promotion
+    Home -.->|Mở rộng| News
+
+    Login -->|Đăng nhập hợp lệ| AdminProducts
+    Login --> AdminOrders
+    AdminProducts --> ProductForm
+    AdminOrders --> OrderDetail
+    AdminProducts -.->|Chưa đăng nhập| Login
+    AdminOrders -.->|Chưa đăng nhập| Login
+
+    classDef mvp fill:#EEF4FF,stroke:#4C78D0,color:#172B4D;
+    classDef admin fill:#FFF4E5,stroke:#D97706,color:#4A2A00;
+    classDef later fill:#F5F5F5,stroke:#999999,color:#666666,stroke-dasharray:5 5;
+    class Home,Products,Kids,Adults,Gifts,Detail,Cart,Checkout,Success mvp;
+    class Login,AdminProducts,ProductForm,AdminOrders,OrderDetail admin;
+    class Tracking,Promotion,News later;
